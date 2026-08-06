@@ -9,7 +9,8 @@ button = 0,
 checkbox = 1,
 inputbox = 2,
 list = 3,
-keyboardArea = 4
+keyboardArea = 4,
+slider = 5
 }
 class window_gui
 {
@@ -213,6 +214,18 @@ int id = form.create_keyboard_area(name);
 gui_control g(name,keyboardArea,id);
 controls.set(name,g);
 control_order.insert_last(g);
+}
+void create_slider(string name, double def = 50, double min = 0, double max = 100, string text = "", double step = 1)
+{
+int id = form.create_slider(name,def,min,max,text,step);
+gui_control g(name,slider,id);
+controls.set(name,g);
+control_order.insert_last(g);
+}
+double get_slider(string name)
+{
+double num = form.get_slider(get_id(name));
+return num;
 }
 bool activated(string control)
 {

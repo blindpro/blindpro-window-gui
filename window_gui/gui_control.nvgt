@@ -1,6 +1,7 @@
 funcdef void action();
 class gui_control
 {
+
 string[] items;
 int maximum_items = 0;
 bool multiselect = false;
